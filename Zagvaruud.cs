@@ -53,7 +53,7 @@ namespace MongolHeritage
         public static void Reload()
         {
             if (User == null) return;
-            UserInfo fresh = AuthService.GetById(User.UserID);
+            UserInfo fresh = Nevtrelt.GetById(User.UserID);
             if (fresh != null) User = fresh;
             Changed?.Invoke();
         }

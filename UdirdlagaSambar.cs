@@ -6,7 +6,7 @@ using System.Data.SqlClient;
 
 namespace MongolHeritage
 {
-    public class AdminPanel : UserControl, IRefreshable
+    public class UdirdlagaSambar : UserControl, IRefreshable
     {
         private const int W = 330;
 
@@ -18,23 +18,23 @@ namespace MongolHeritage
         private readonly Label lblMsg;
         private readonly DataGridView grid = new DataGridView();
 
-        public AdminPanel()
+        public UdirdlagaSambar()
         {
             Dock = DockStyle.Fill;
-            BackColor = theme.BgPrimary;
+            BackColor = Dizain.BgPrimary;
 
-            TableLayoutPanel root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = theme.BgPrimary };
+            TableLayoutPanel root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Dizain.BgPrimary };
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 400));
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             Controls.Add(root);
 
             // ---- зүүн: нэмэх маягт ----
-            CardPanel form = new CardPanel { Dock = DockStyle.Fill, Glow = true, Margin = new Padding(0, 4, 16, 4), Padding = new Padding(26, 20, 26, 20) };
+            KartSambar form = new KartSambar { Dock = DockStyle.Fill, Glow = true, Margin = new Padding(0, 4, 16, 4), Padding = new Padding(26, 20, 26, 20) };
             FlowLayoutPanel flow = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, BackColor = Color.Transparent };
             form.Controls.Add(flow);
 
             AddCaption(flow, "Төрөл");
-            theme.StyleCombo(cmbType);
+            Dizain.StyleCombo(cmbType);
             cmbType.Items.AddRange(new object[] { "Оньсого", "Зүйр цэцэн үг" });
             cmbType.SelectedIndex = 0;
             cmbType.Width = W;
@@ -42,45 +42,45 @@ namespace MongolHeritage
             flow.Controls.Add(cmbType);
 
             AddCaption(flow, "Агуулга (асуулт / зүйр цэцэн үг)");
-            theme.StyleInputBox(txtContent);
+            Dizain.StyleInputBox(txtContent);
             txtContent.Multiline = true;
             txtContent.ScrollBars = ScrollBars.Vertical;
             txtContent.Size = new Size(W, 100);
             flow.Controls.Add(txtContent);
 
             AddCaption(flow, "Хариулт (олон хувилбарыг таслалаар: Гол ус, Гол)");
-            theme.StyleInputBox(txtAnswer);
+            Dizain.StyleInputBox(txtAnswer);
             txtAnswer.Width = W; txtAnswer.MaxLength = 300;
             flow.Controls.Add(txtAnswer);
 
             AddCaption(flow, "Санамж / утга");
-            theme.StyleInputBox(txtHint);
+            Dizain.StyleInputBox(txtHint);
             txtHint.Width = W; txtHint.MaxLength = 250;
             flow.Controls.Add(txtHint);
 
             AddCaption(flow, "Зөв таасан оноо");
             numPoints.Minimum = 0; numPoints.Maximum = 1000; numPoints.Value = 10;
-            numPoints.BackColor = theme.BgInput; numPoints.ForeColor = theme.TextPrimary;
-            numPoints.Font = theme.Ui(11F); numPoints.Width = 120;
+            numPoints.BackColor = Dizain.BgInput; numPoints.ForeColor = Dizain.TextPrimary;
+            numPoints.Font = Dizain.Ui(11F); numPoints.Width = 120;
             flow.Controls.Add(numPoints);
 
             Button btnAdd = new Button { Size = new Size(W, 46), Margin = new Padding(0, 20, 0, 6) };
-            theme.StylePrimaryButton(btnAdd, "Нэмэх");
+            Dizain.StylePrimaryButton(btnAdd, "Нэмэх");
             btnAdd.Click += (s, e) => OnAdd();
             flow.Controls.Add(btnAdd);
 
-            lblMsg = theme.MakeLabel("", 10F, FontStyle.Regular, theme.Success, ContentAlignment.TopLeft);
+            lblMsg = Dizain.MakeLabel("", 10F, FontStyle.Regular, Dizain.Success, ContentAlignment.TopLeft);
             lblMsg.Dock = DockStyle.None; lblMsg.Size = new Size(W, 44);
             flow.Controls.Add(lblMsg);
 
             root.Controls.Add(form, 0, 0);
 
             // ---- баруун: жагсаалт ----
-            TableLayoutPanel right = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, BackColor = theme.BgPrimary };
+            TableLayoutPanel right = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, BackColor = Dizain.BgPrimary };
             right.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             right.RowStyles.Add(new RowStyle(SizeType.Absolute, 58));
 
-            theme.StyleGrid(grid);
+            Dizain.StyleGrid(grid);
             grid.Dock = DockStyle.Fill;
             grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "colId", DataPropertyName = "ItemID", HeaderText = "ID", FillWeight = 9 });
             grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "TypeName", HeaderText = "Төрөл", FillWeight = 16 });
@@ -94,11 +94,11 @@ namespace MongolHeritage
             actions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170));
             actions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 190));
             Button btnReload = new Button { Dock = DockStyle.Fill, Margin = new Padding(8, 10, 0, 6) };
-            theme.StyleGhostButton(btnReload, "Шинэчлэх");
+            Dizain.StyleGhostButton(btnReload, "Шинэчлэх");
             btnReload.Click += (s, e) => LoadItems();
             Button btnDelete = new Button { Dock = DockStyle.Fill, Margin = new Padding(8, 10, 0, 6) };
-            theme.StyleGhostButton(btnDelete, "Сонгосныг устгах");
-            btnDelete.ForeColor = theme.Danger;
+            Dizain.StyleGhostButton(btnDelete, "Сонгосныг устгах");
+            btnDelete.ForeColor = Dizain.Danger;
             btnDelete.Click += (s, e) => OnDelete();
             actions.Controls.Add(btnReload, 1, 0);
             actions.Controls.Add(btnDelete, 2, 0);
@@ -109,7 +109,7 @@ namespace MongolHeritage
 
         private static void AddCaption(FlowLayoutPanel flow, string text)
         {
-            Label l = theme.MakeLabel(text, 9.5F, FontStyle.Regular, theme.TextMuted);
+            Label l = Dizain.MakeLabel(text, 9.5F, FontStyle.Regular, Dizain.TextMuted);
             l.Dock = DockStyle.None;
             l.Size = new Size(W, 22);
             l.Margin = new Padding(0, 10, 0, 2);
@@ -135,7 +135,7 @@ namespace MongolHeritage
         {
             try
             {
-                grid.DataSource = HeritageService.GetAllItems();
+                grid.DataSource = Ov.GetAllItems();
             }
             catch (SqlException ex)
             {
@@ -147,7 +147,7 @@ namespace MongolHeritage
         {
             try
             {
-                HeritageService.AddItem(
+                Ov.AddItem(
                     IsRiddle ? "Riddle" : "Proverb",
                     txtContent.Text,
                     IsRiddle ? txtAnswer.Text : null,
@@ -155,19 +155,19 @@ namespace MongolHeritage
                     IsRiddle ? (int)numPoints.Value : 0);
 
                 txtContent.Clear(); txtAnswer.Clear(); txtHint.Clear();
-                lblMsg.ForeColor = theme.Success;
+                lblMsg.ForeColor = Dizain.Success;
                 lblMsg.Text = "Амжилттай нэмлээ.";
                 LoadItems();
                 txtContent.Focus();
             }
             catch (InvalidOperationException ex)
             {
-                lblMsg.ForeColor = theme.Danger;
+                lblMsg.ForeColor = Dizain.Danger;
                 lblMsg.Text = ex.Message;
             }
             catch (SqlException ex)
             {
-                lblMsg.ForeColor = theme.Danger;
+                lblMsg.ForeColor = Dizain.Danger;
                 lblMsg.Text = "Өгөгдлийн сангийн алдаа: " + ex.Message;
             }
         }
@@ -187,7 +187,7 @@ namespace MongolHeritage
 
             try
             {
-                HeritageService.DeactivateItem(id);
+                Ov.DeactivateItem(id);
                 LoadItems();
             }
             catch (SqlException ex)

@@ -8,19 +8,19 @@
     <Compile Update="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="AdminPanel.cs">
+    <Compile Update="UdirdlagaSambar.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="LeaderboardPanel.cs">
+    <Compile Update="Terguulegchid.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Update="ProverbsPanel.cs">
+    <Compile Update="ZuirUg.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="RiddleGamePanel.cs">
+    <Compile Update="Onisogo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="CardPanel.cs">
+    <Compile Update="KartSambar.cs">
       <SubType>Component</SubType>
     </Compile>
   </ItemGroup>

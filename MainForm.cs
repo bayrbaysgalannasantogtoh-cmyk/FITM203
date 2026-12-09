@@ -22,16 +22,16 @@ namespace MongolHeritage
             ClientSize = new Size(1120, 720);
             MinimumSize = new Size(1000, 660);
             StartPosition = FormStartPosition.CenterScreen;
-            BackColor = theme.BgPrimary;
-            ForeColor = theme.TextPrimary;
-            Font = theme.Ui(10.5F);
+            BackColor = Dizain.BgPrimary;
+            ForeColor = Dizain.TextPrimary;
+            Font = Dizain.Ui(10.5F);
 
             TableLayoutPanel root = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 2,
                 RowCount = 2,
-                BackColor = theme.BgPrimary
+                BackColor = Dizain.BgPrimary
             };
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 240));
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -45,10 +45,10 @@ namespace MongolHeritage
             root.SetRowSpan(side, 2);
 
             // ---- Дээд толгой ----
-            lblTitle = theme.MakeLabel("", 20F, FontStyle.Bold, theme.TextPrimary);
+            lblTitle = Dizain.MakeLabel("", 20F, FontStyle.Bold, Dizain.TextPrimary);
             lblTitle.Padding = new Padding(28, 0, 0, 0);
-            lblUser = theme.MakeLabel("", 11F, FontStyle.Bold, theme.TextPrimary, ContentAlignment.BottomRight);
-            lblPoints = theme.MakeLabel("", 10F, FontStyle.Regular, theme.BorderBlue, ContentAlignment.TopRight);
+            lblUser = Dizain.MakeLabel("", 11F, FontStyle.Bold, Dizain.TextPrimary, ContentAlignment.BottomRight);
+            lblPoints = Dizain.MakeLabel("", 10F, FontStyle.Regular, Dizain.BorderBlue, ContentAlignment.TopRight);
 
             TableLayoutPanel chip = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(0, 0, 28, 0) };
             chip.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
@@ -56,7 +56,7 @@ namespace MongolHeritage
             chip.Controls.Add(lblUser, 0, 0);
             chip.Controls.Add(lblPoints, 0, 1);
 
-            TableLayoutPanel header = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = theme.BgPrimary };
+            TableLayoutPanel header = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Dizain.BgPrimary };
             header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 380));
             header.Controls.Add(lblTitle, 0, 0);
@@ -65,15 +65,15 @@ namespace MongolHeritage
 
             // ---- Агуулгын хэсэг ----
             host.Dock = DockStyle.Fill;
-            host.BackColor = theme.BgPrimary;
+            host.BackColor = Dizain.BgPrimary;
             host.Padding = new Padding(24, 8, 24, 24);
             root.Controls.Add(host, 1, 1);
 
-            AddPage("Оньсого таах", "Оньсого таах", new RiddleGamePanel());
-            AddPage("Зүйр цэцэн үг", "Монгол ардын зүйр цэцэн үг", new ProverbsPanel());
-            AddPage("Тэргүүлэгчид", "Top 3 тэргүүлэгчид", new LeaderboardPanel());
+            AddPage("Оньсого таах", "Оньсого таах", new Onisogo());
+            AddPage("Зүйр цэцэн үг", "Монгол ардын зүйр цэцэн үг", new ZuirUg());
+            AddPage("Тэргүүлэгчид", "Top 3 тэргүүлэгчид", new Terguulegchid());
             if (Session.User.IsAdmin)
-                AddPage("Удирдлага", "Агуулга удирдах", new AdminPanel());
+                AddPage("Удирдлага", "Агуулга удирдах", new UdirdlagaSambar());
 
             UpdateUserChip();
             Session.Changed += UpdateUserChip;
@@ -84,7 +84,7 @@ namespace MongolHeritage
 
         private Panel BuildSidebar()
         {
-            Panel side = new Panel { Dock = DockStyle.Fill, BackColor = theme.BgCard };
+            Panel side = new Panel { Dock = DockStyle.Fill, BackColor = Dizain.BgCard };
 
             TableLayoutPanel t = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3 };
             t.RowStyles.Add(new RowStyle(SizeType.Absolute, 84));
@@ -92,25 +92,25 @@ namespace MongolHeritage
             t.RowStyles.Add(new RowStyle(SizeType.Absolute, 72));
             side.Controls.Add(t);
 
-            Label brand = theme.MakeLabel("МОНГОЛ ӨВ", 17F, FontStyle.Bold, theme.BorderBlue, ContentAlignment.MiddleLeft);
+            Label brand = Dizain.MakeLabel("МОНГОЛ ӨВ", 17F, FontStyle.Bold, Dizain.BorderBlue, ContentAlignment.MiddleLeft);
             brand.Padding = new Padding(22, 0, 0, 0);
             t.Controls.Add(brand, 0, 0);
 
             nav.Dock = DockStyle.Fill;
             nav.FlowDirection = FlowDirection.TopDown;
             nav.WrapContents = false;
-            nav.BackColor = theme.BgCard;
+            nav.BackColor = Dizain.BgCard;
             t.Controls.Add(nav, 0, 1);
 
             Button logout = new Button { Dock = DockStyle.Fill, Margin = new Padding(18, 12, 18, 16) };
-            theme.StyleGhostButton(logout, "Гарах");
+            Dizain.StyleGhostButton(logout, "Гарах");
             logout.Click += (s, e) => DialogResult = DialogResult.Retry;
             t.Controls.Add(logout, 0, 2);
 
             // Цэсийн баруун ирмэгийн цэнхэр зураас
             side.Paint += (s, e) =>
             {
-                using (Pen p = new Pen(Color.FromArgb(90, theme.BorderBlue), 1F))
+                using (Pen p = new Pen(Color.FromArgb(90, Dizain.BorderBlue), 1F))
                     e.Graphics.DrawLine(p, side.Width - 1, 0, side.Width - 1, side.Height);
             };
             return side;
@@ -126,14 +126,14 @@ namespace MongolHeritage
                 Margin = new Padding(0),
                 FlatStyle = FlatStyle.Flat,
                 TextAlign = ContentAlignment.MiddleLeft,
-                Font = theme.Ui(11F),
-                ForeColor = theme.TextMuted,
-                BackColor = theme.BgCard,
+                Font = Dizain.Ui(11F),
+                ForeColor = Dizain.TextMuted,
+                BackColor = Dizain.BgCard,
                 Cursor = Cursors.Hand,
                 UseVisualStyleBackColor = false
             };
             btn.FlatAppearance.BorderSize = 0;
-            btn.FlatAppearance.MouseOverBackColor = theme.BgSelected;
+            btn.FlatAppearance.MouseOverBackColor = Dizain.BgSelected;
             btn.Click += (s, e) => ShowPage(btn);
             nav.Controls.Add(btn);
 
@@ -152,8 +152,8 @@ namespace MongolHeritage
             {
                 bool on = kv.Key == active;
                 kv.Value.Visible = on;
-                kv.Key.BackColor = on ? theme.BgSelected : theme.BgCard;
-                kv.Key.ForeColor = on ? theme.TextPrimary : theme.TextMuted;
+                kv.Key.BackColor = on ? Dizain.BgSelected : Dizain.BgCard;
+                kv.Key.ForeColor = on ? Dizain.TextPrimary : Dizain.TextMuted;
             }
             lblTitle.Text = titles[active];
             IRefreshable r = pages[active] as IRefreshable;

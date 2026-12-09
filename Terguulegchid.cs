@@ -5,7 +5,7 @@ using System.Data.SqlClient;
 
 namespace MongolHeritage
 {
-    internal class PodiumCard : CardPanel
+    internal class PodiumCard : KartSambar
     {
         private readonly int place;
         private readonly Label lblStars;
@@ -111,14 +111,14 @@ namespace MongolHeritage
             try
             {
                 Session.Reload();
-                var top = HeritageService.GetTop3();
+                var top = Ov.GetTop3();
                 int myId = Session.User.UserID;
                 for (int i = 0; i < cards.Length; i++)
                 {
                     if (i < top.Count) cards[i].SetData(top[i], top[i].UserID == myId);
                     else cards[i].SetEmpty();
                 }
-                int rank = HeritageService.GetRank(myId);
+                int rank = Ov.GetRank(myId);
                 lblMy.Text = "Таны байр: " + rank + "-р   ·   " + Session.User.TotalPoints + " оноо";
             }
             catch (SqlException ex)

@@ -6,7 +6,7 @@ using System.Data.SqlClient;
 
 namespace MongolHeritage
 {
-    public class ProverbsPanel : UserControl, IRefreshable
+    public class ZuirUg : UserControl, IRefreshable
     {
         private readonly TextBox txtSearch = new TextBox();
         private readonly Button btnRandom = new Button();
@@ -15,17 +15,17 @@ namespace MongolHeritage
         private readonly DataGridView grid = new DataGridView();
         private readonly System.Windows.Forms.Timer debounce = new System.Windows.Forms.Timer { Interval = 250 };
 
-        public ProverbsPanel()
+        public ZuirUg()
         {
             Dock = DockStyle.Fill;
-            BackColor = theme.BgPrimary;
+            BackColor = Dizain.BgPrimary;
 
             TableLayoutPanel root = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
                 RowCount = 3,
-                BackColor = theme.BgPrimary
+                BackColor = Dizain.BgPrimary
             };
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 56));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 180));
@@ -37,8 +37,8 @@ namespace MongolHeritage
             bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             bar.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 220));
 
-            theme.StyleInputBox(txtSearch);
-            txtSearch.Font = theme.Ui(12F);
+            Dizain.StyleInputBox(txtSearch);
+            txtSearch.Font = Dizain.Ui(12F);
             txtSearch.PlaceholderText = "Түлхүүр үгээр хайх...";
             txtSearch.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtSearch.Margin = new Padding(0, 8, 12, 8);
@@ -47,7 +47,7 @@ namespace MongolHeritage
 
             btnRandom.Dock = DockStyle.Fill;
             btnRandom.Margin = new Padding(0, 4, 0, 4);
-            theme.StylePrimaryButton(btnRandom, "Санамсаргүй зүйр үг");
+            Dizain.StylePrimaryButton(btnRandom, "Санамсаргүй зүйр үг");
             btnRandom.Click += (s, e) => ShowRandom();
 
             bar.Controls.Add(txtSearch, 0, 0);
@@ -55,19 +55,19 @@ namespace MongolHeritage
             root.Controls.Add(bar, 0, 0);
 
             // --- онцлох карт ---
-            CardPanel featured = new CardPanel { Dock = DockStyle.Fill, Glow = true, Margin = new Padding(0, 4, 0, 12), Padding = new Padding(28, 14, 28, 14) };
+            KartSambar featured = new KartSambar { Dock = DockStyle.Fill, Glow = true, Margin = new Padding(0, 4, 0, 12), Padding = new Padding(28, 14, 28, 14) };
             TableLayoutPanel ft = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, BackColor = Color.Transparent };
             ft.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             ft.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-            lblFeatured = theme.MakeLabel("", 19F, FontStyle.Italic, theme.TextPrimary, ContentAlignment.MiddleCenter);
-            lblFeaturedHint = theme.MakeLabel("", 11F, FontStyle.Regular, theme.BorderBlue, ContentAlignment.MiddleCenter);
+            lblFeatured = Dizain.MakeLabel("", 19F, FontStyle.Italic, Dizain.TextPrimary, ContentAlignment.MiddleCenter);
+            lblFeaturedHint = Dizain.MakeLabel("", 11F, FontStyle.Regular, Dizain.BorderBlue, ContentAlignment.MiddleCenter);
             ft.Controls.Add(lblFeatured, 0, 0);
             ft.Controls.Add(lblFeaturedHint, 0, 1);
             featured.Controls.Add(ft);
             root.Controls.Add(featured, 0, 1);
 
             // --- жагсаалт ---
-            theme.StyleGrid(grid);
+            Dizain.StyleGrid(grid);
             grid.Dock = DockStyle.Fill;
             grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ContentText", HeaderText = "Зүйр цэцэн үг", FillWeight = 65 });
             grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "HintText", HeaderText = "Утга / санамж", FillWeight = 35 });
@@ -91,7 +91,7 @@ namespace MongolHeritage
         {
             try
             {
-                grid.DataSource = HeritageService.SearchProverbs(txtSearch.Text);
+                grid.DataSource = Ov.SearchProverbs(txtSearch.Text);
             }
             catch (SqlException ex)
             {
@@ -103,7 +103,7 @@ namespace MongolHeritage
         {
             try
             {
-                HeritageItem item = HeritageService.GetRandomProverb();
+                HeritageItem item = Ov.GetRandomProverb();
                 if (item == null) ShowFeatured("Зүйр цэцэн үг бүртгэгдээгүй байна.", null);
                 else ShowFeatured(item.ContentText, item.HintText);
             }

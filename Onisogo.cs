@@ -5,7 +5,7 @@ using System.Data.SqlClient;
 
 namespace MongolHeritage
 {
-    public class RiddleGamePanel : UserControl, IRefreshable
+    public class Onisogo : UserControl, IRefreshable
     {
         private readonly Label lblProgress;
         private readonly Label lblPoints;
@@ -20,12 +20,12 @@ namespace MongolHeritage
         private HeritageItem current;
         private bool solved;
 
-        public RiddleGamePanel()
+        public Onisogo()
         {
             Dock = DockStyle.Fill;
-            BackColor = theme.BgPrimary;
+            BackColor = Dizain.BgPrimary;
 
-            CardPanel card = new CardPanel { Dock = DockStyle.Fill, Glow = true, Padding = new Padding(40, 28, 40, 28) };
+            KartSambar card = new KartSambar { Dock = DockStyle.Fill, Glow = true, Padding = new Padding(40, 28, 40, 28) };
             Controls.Add(card);
 
             TableLayoutPanel t = new TableLayoutPanel
@@ -44,9 +44,9 @@ namespace MongolHeritage
             card.Controls.Add(t);
 
             // 0: progress (зүүн) + оноо (баруун)
-            lblProgress = theme.MakeLabel("", 10.5F, FontStyle.Regular, theme.TextMuted);
+            lblProgress = Dizain.MakeLabel("", 10.5F, FontStyle.Regular, Dizain.TextMuted);
             lblProgress.Dock = DockStyle.Left; lblProgress.AutoSize = true;
-            lblPoints = theme.MakeLabel("", 12F, FontStyle.Bold, theme.BorderBlue, ContentAlignment.MiddleRight);
+            lblPoints = Dizain.MakeLabel("", 12F, FontStyle.Bold, Dizain.BorderBlue, ContentAlignment.MiddleRight);
             lblPoints.Dock = DockStyle.Right; lblPoints.AutoSize = true;
             Panel top = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             top.Controls.Add(lblProgress);
@@ -54,17 +54,17 @@ namespace MongolHeritage
             t.Controls.Add(top, 0, 0);
 
             // 1: асуулт
-            lblQuestion = theme.MakeLabel("", 21F, FontStyle.Bold, theme.TextPrimary, ContentAlignment.MiddleCenter);
+            lblQuestion = Dizain.MakeLabel("", 21F, FontStyle.Bold, Dizain.TextPrimary, ContentAlignment.MiddleCenter);
             t.Controls.Add(lblQuestion, 0, 1);
 
             // 2: санамж
-            lblHint = theme.MakeLabel("", 11F, FontStyle.Italic, theme.TextMuted, ContentAlignment.MiddleCenter);
+            lblHint = Dizain.MakeLabel("", 11F, FontStyle.Italic, Dizain.TextMuted, ContentAlignment.MiddleCenter);
             t.Controls.Add(lblHint, 0, 2);
 
             // 3: хариулт
             txtAnswer = new TextBox { Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = new Padding(0, 8, 0, 8) };
-            theme.StyleInputBox(txtAnswer);
-            txtAnswer.Font = theme.Ui(16F);
+            Dizain.StyleInputBox(txtAnswer);
+            txtAnswer.Font = Dizain.Ui(16F);
             txtAnswer.MaxLength = 150;
             txtAnswer.KeyDown += (s, e) =>
             {
@@ -79,15 +79,15 @@ namespace MongolHeritage
             btns.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28));
 
             btnCheck = new Button { Dock = DockStyle.Fill, Margin = new Padding(0, 6, 6, 6) };
-            theme.StylePrimaryButton(btnCheck, "Шалгах");
+            Dizain.StylePrimaryButton(btnCheck, "Шалгах");
             btnCheck.Click += (s, e) => OnCheck();
 
             btnHint = new Button { Dock = DockStyle.Fill, Margin = new Padding(6, 6, 6, 6) };
-            theme.StyleGhostButton(btnHint, "Санамж");
+            Dizain.StyleGhostButton(btnHint, "Санамж");
             btnHint.Click += (s, e) => OnHint();
 
             btnSkip = new Button { Dock = DockStyle.Fill, Margin = new Padding(6, 6, 0, 6) };
-            theme.StyleGhostButton(btnSkip, "Алгасах");
+            Dizain.StyleGhostButton(btnSkip, "Алгасах");
             btnSkip.Click += (s, e) => LoadNext(current != null ? current.ItemID : 0);
 
             btns.Controls.Add(btnCheck, 0, 0);
@@ -96,7 +96,7 @@ namespace MongolHeritage
             t.Controls.Add(btns, 0, 4);
 
             // 5: үр дүн
-            lblResult = theme.MakeLabel("", 12F, FontStyle.Bold, theme.TextMuted, ContentAlignment.MiddleCenter);
+            lblResult = Dizain.MakeLabel("", 12F, FontStyle.Bold, Dizain.TextMuted, ContentAlignment.MiddleCenter);
             t.Controls.Add(lblResult, 0, 5);
         }
 
@@ -109,7 +109,7 @@ namespace MongolHeritage
         {
             try
             {
-                current = HeritageService.GetNextRiddle(Session.User.UserID, excludeItemId);
+                current = Ov.GetNextRiddle(Session.User.UserID, excludeItemId);
                 solved = false;
                 UpdateProgress();
 
@@ -147,7 +147,7 @@ namespace MongolHeritage
 
         private void UpdateProgress()
         {
-            var stats = HeritageService.GetRiddleStats(Session.User.UserID);
+            var stats = Ov.GetRiddleStats(Session.User.UserID);
             lblProgress.Text = "Таасан: " + stats.solved + " / " + stats.total + " оньсого";
         }
 
@@ -167,13 +167,13 @@ namespace MongolHeritage
             string answer = txtAnswer.Text.Trim();
             if (answer.Length == 0)
             {
-                SetResult("Хариултаа бичнэ үү.", theme.TextMuted);
+                SetResult("Хариултаа бичнэ үү.", Dizain.TextMuted);
                 return;
             }
 
             try
             {
-                AnswerResult res = HeritageService.SubmitAnswer(Session.User.UserID, current.ItemID, answer);
+                AnswerResult res = Ov.SubmitAnswer(Session.User.UserID, current.ItemID, answer);
                 if (res.Correct)
                 {
                     solved = true;
@@ -181,7 +181,7 @@ namespace MongolHeritage
                     SetResult(res.AlreadySolved
                         ? "Та энэ оньсогыг өмнө нь таасан байна."
                         : "Зөв! +" + res.PointsAwarded + " оноо.   Хариулт: " + shown,
-                        theme.Success);
+                        Dizain.Success);
 
                     txtAnswer.Enabled = false;
                     btnHint.Enabled = false;
@@ -193,14 +193,14 @@ namespace MongolHeritage
                 }
                 else
                 {
-                    SetResult("Буруу байна, дахин оролдоно уу.", theme.Danger);
+                    SetResult("Буруу байна, дахин оролдоно уу.", Dizain.Danger);
                     txtAnswer.SelectAll();
                     txtAnswer.Focus();
                 }
             }
             catch (InvalidOperationException ex)
             {
-                SetResult(ex.Message, theme.Danger);
+                SetResult(ex.Message, Dizain.Danger);
             }
             catch (SqlException ex)
             {
